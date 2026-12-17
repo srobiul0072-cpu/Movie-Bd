@@ -15,6 +15,12 @@ jobs:
           java-version: 21
       - name: Unzip
         run: unzip -q moviebd.zip -d src
+      - name: TMDB key (optional)
+        working-directory: src
+        env:
+          TMDB: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          if [ -n "$TMDB" ]; then echo "TMDB_API_KEY=$TMDB" > .env; fi
       - name: Build
         working-directory: src
         run: |
